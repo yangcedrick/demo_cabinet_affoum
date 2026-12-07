@@ -1,0 +1,20 @@
+---
+layout: base.njk
+pagination:
+  data: contenu.pagesLegales
+  size: 1
+  addAllPagesToCollections: true
+  alias: legale
+permalink: "/{{ legale.slug }}/"
+eleventyComputed:
+  titre: "{{ legale.titre }}"
+---
+<section class="tete-page">
+  <div class="cadre">
+    <span class="etiquette">Informations</span>
+    <h1>{{ legale.titre }}</h1>
+  </div>
+</section>
+<section class="section">
+  <div class="cadre"><div class="prose">{{ legale.html | safe }}</div></div>
+</section>

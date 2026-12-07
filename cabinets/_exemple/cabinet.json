@@ -1,0 +1,34 @@
+{
+  "_lisez_moi": "Cabinet FICTIF de démonstration. Copiez ce dossier pour un nouveau client, puis remplacez chaque valeur par les informations fournies par le cabinet, et passez demonstration à false.",
+  "demonstration": true,
+  "nom": "CABINET EXEMPLE",
+  "logotype": { "ligne_1": "Cabinet", "ligne_2": "Exemple & Associés" },
+  "logo": "",
+  "favicon": "",
+  "image_partage": "medias/illustration-demo.jpg",
+  "activite": "Cabinet d'avocats",
+  "description": "Cabinet fictif de démonstration du modèle de site juridique : conseil et contentieux pour les entreprises et les particuliers.",
+  "langue": "fr",
+  "url_site": "https://exemple.invalid",
+  "accueil": {
+    "_note": "accroche : une phrase ; un mot entre *astérisques* s'affiche en italique doré.",
+    "accroche": "Vos affaires, traitées avec *rigueur* et discrétion.",
+    "chapo": "Texte de démonstration : une phrase qui dit pour qui travaille le cabinet et dans quels domaines, rédigée avec lui."
+  },
+  "avocats": [
+    { "nom": "Maître Prénom Exemple", "titre": "Avocat associé (fictif)", "photo": "", "photo_alt": "", "biographie": "avocats/associe.md" },
+    { "nom": "Maître Prénom Modèle", "titre": "Avocate collaboratrice (fictive)", "photo": "", "photo_alt": "", "biographie": "avocats/collaboratrice.md" }
+  ],
+  "coordonnees": {
+    "adresse": "Adresse fictive, rue de démonstration",
+    "ville": "Abidjan",
+    "pays": "Côte d'Ivoire",
+    "telephone": "+225 00 00 00 00 00",
+    "whatsapp": "+225 00 00 00 00 00",
+    "email": "contact@example.com",
+    "horaires": "Du lundi au vendredi (horaires fictifs)",
+    "lien_carte": "https://www.openstreetmap.org/search?query=Abidjan"
+  },
+  "reseaux": { "linkedin": "https://www.linkedin.com/", "facebook": "", "x": "", "youtube": "" },
+  "avertissement_publications": "Cette publication a une vocation d'information générale. Elle ne constitue pas une consultation juridique et ne remplace pas l'examen de votre situation par un professionnel."
+}

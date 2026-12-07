@@ -1,0 +1,8 @@
+---
+permalink: /favicon.svg
+eleventyExcludeFromCollections: true
+---
+{#- Favicon typographique par défaut : l'initiale du nom en or sur bleu nuit.
+    Remplacé par cabinet.favicon si le cabinet en fournit un. -#}
+{%- set nomCourt = cabinet.logotype.ligne_2 if (cabinet.logotype and cabinet.logotype.ligne_2) else cabinet.nom -%}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="#131F33"/><text x="32" y="45" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="38" fill="#C9A65C">{{ nomCourt | first | upper }}</text><rect x="20" y="52" width="24" height="1.5" fill="#C9A65C"/></svg>

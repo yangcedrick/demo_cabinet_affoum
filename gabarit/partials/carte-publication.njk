@@ -1,0 +1,12 @@
+{%- from "icones.njk" import icone -%}
+{#- Attend : pub -#}
+<article class="carte publication">
+  {% if pub.image %}{{ pub.image | image(pub.image_alt, "(min-width: 1180px) 360px, (min-width: 700px) 45vw, 100vw", { class: "visuel" }) | safe }}{% endif %}
+  <div class="corps">
+    <p class="meta">{% if pub.categorie %}<b>{{ pub.categorie }}</b> · {% endif %}{% if pub.date %}<time datetime="{{ pub.date | dateIso }}">{{ pub.date | dateFr }}</time>{% endif %}</p>
+    {%- set h = "h" + (niveauTitre or 3) %}
+    <{{ h }} class="titre-carte"><a href="/publications/{{ pub.slug }}/">{{ pub.titre }}</a></{{ h }}>
+    {% if pub.resume %}<p>{{ pub.resume }}</p>{% endif %}
+    <span class="lien-suite" aria-hidden="true">Lire la publication {{ icone("fleche", 18) }}</span>
+  </div>
+</article>

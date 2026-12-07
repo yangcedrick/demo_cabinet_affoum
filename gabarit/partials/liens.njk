@@ -1,0 +1,14 @@
+{#- Liens de contact construits depuis cabinet.coordonnees. Chaque macro rend
+    une adresse, ou rien si l'information manque. -#}
+{%- macro lienWhatsapp(cabinet) -%}
+{%- if cabinet.coordonnees.whatsapp -%}https://wa.me/{{ cabinet.coordonnees.whatsapp | chiffres }}?text={{ ("Bonjour, je vous contacte depuis le site du " + cabinet.nom + ".") | encoder }}{%- endif -%}
+{%- endmacro -%}
+{%- macro lienTelephone(cabinet) -%}
+{%- if cabinet.coordonnees.telephone -%}tel:+{{ cabinet.coordonnees.telephone | chiffres }}{%- endif -%}
+{%- endmacro -%}
+{%- macro lienNumero(numero) -%}
+{%- if numero -%}tel:+{{ numero | chiffres }}{%- endif -%}
+{%- endmacro -%}
+{%- macro lienEmail(cabinet) -%}
+{%- if cabinet.coordonnees.email -%}mailto:{{ cabinet.coordonnees.email }}{%- endif -%}
+{%- endmacro -%}

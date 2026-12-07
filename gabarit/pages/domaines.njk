@@ -1,0 +1,24 @@
+---
+layout: base.njk
+permalink: /domaines-de-competences/
+titre: Domaines de compétences
+---
+{%- from "icones.njk" import icone -%}
+<section class="tete-page">
+  <div class="cadre">
+    <span class="etiquette">Domaines de compétences</span>
+    <h1>Les matières traitées par le cabinet</h1>
+  </div>
+</section>
+<section class="section">
+  <div class="cadre">
+    {% if contenu.domaines.length %}
+    <div class="grille-cartes n{{ contenu.domaines.length }}">
+      {% set niveauTitre = 2 %}{% for domaine in contenu.domaines %}{% set rang = loop.index %}{% include "carte-domaine.njk" %}{% endfor %}
+    </div>
+    {% else %}
+    <div class="vide">{{ icone("document", 28) }}<h2>Domaines en cours de présentation</h2><p>Pour savoir si le cabinet peut vous accompagner, le plus simple est de lui écrire.</p><a class="bouton bouton-second" href="/contact/">Nous contacter</a></div>
+    {% endif %}
+  </div>
+</section>
+{% include "appel.njk" %}

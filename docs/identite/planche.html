@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planche d'identité | CABINET AFFOUM ARMAND LAMBERT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/*TOKENS:debut (recopié de tokens.css)*/
+/* Identité : CABINET AFFOUM ARMAND LAMBERT (thème par défaut du modèle juridique)
+   Parti pris : un acte bien rédigé. Composé avec rigueur, sobre et lisible,
+   où l'or ne sert qu'à signer.
+   Source de vérité : docs/identite/. Recopié dans cabinets/affoum/theme.css. */
+:root {
+  /* Bleu nuit : couleur imposée par le cabinet (contrainte de marque).
+     C'est l'encre de l'acte : structure, titres, texte, action principale. */
+  --nuit-50: #F3F5F9;
+  --nuit-100: #E4E8F0;
+  --nuit-200: #C7CFDD;
+  --nuit-300: #9DAAC0;
+  --nuit-400: #6F7F9C;
+  --nuit-500: #4D5E7E;
+  --nuit-600: #374764;
+  --nuit-700: #28374F;
+  --nuit-800: #1C2A40;
+  --nuit-900: #131F33;
+  --nuit-950: #0B1424;
+
+  /* Or : couleur imposée. Un laiton mat, pas un doré brillant.
+     La signature : filets, numéros, action sur fond nuit. Jamais en aplat large. */
+  --or-50: #FBF7EE;
+  --or-100: #F4EBD5;
+  --or-200: #E8D6AC;
+  --or-300: #D9BE80;
+  --or-400: #C9A65C;
+  --or-500: #B48E45;
+  --or-600: #97743A;
+  --or-700: #7A5D31;
+  --or-800: #5E4828;
+  --or-900: #43341F;
+  --or-950: #2A2014;
+
+  /* Ivoire : couleur imposée. Le papier de l'acte, neutres teintés chauds (42°). */
+  --ivoire-50: #FBF9F4;
+  --ivoire-100: #F5F1E8;
+  --ivoire-200: #E8E2D5;
+  --ivoire-300: #D3CBBB;
+  --ivoire-400: #B3AA98;
+  --ivoire-500: #8F8775;
+
+  /* Sens, accordés à la palette */
+  --succes: #2F6B4F;  --attention: #8A5A12;  --erreur: #A23B2C;
+
+  /* ---------- Rôles : ce que le code emploie réellement ---------- */
+  /* Sur fond clair */
+  --fond: var(--ivoire-50);
+  --fond-alterne: var(--ivoire-100);
+  --surface: #FFFEFB;
+  --texte: var(--nuit-900);
+  --texte-doux: var(--nuit-500);
+  --bordure: var(--ivoire-300);
+  --bordure-champ: var(--nuit-400);
+  --lien: var(--nuit-700);
+  --or-texte: var(--or-700);        /* étiquettes dorées sur ivoire : 5.8:1 */
+  --filet: var(--or-500);           /* décoratif uniquement */
+  --action: var(--nuit-900);
+  --action-texte: var(--ivoire-50);
+  --action-survol: var(--nuit-700);
+  --focus: var(--or-600);           /* anneau de focus : 4.1:1 sur ivoire */
+
+  /* Sur fond nuit (bandeau d'accueil, appel final, pied de page) */
+  --fond-nuit: var(--nuit-900);
+  --fond-nuit-profond: var(--nuit-950);
+  --texte-sur-nuit: var(--ivoire-50);
+  --texte-doux-sur-nuit: var(--nuit-200);
+  --or-sur-nuit: var(--or-400);
+  --bordure-sur-nuit: var(--nuit-700);
+  --action-sur-nuit: var(--or-400);
+  --action-sur-nuit-texte: var(--nuit-900);
+  --action-sur-nuit-survol: var(--or-300);
+  --focus-sur-nuit: var(--or-300);
+
+  /* ---------- Typographie ---------- */
+  --police-titre: "Newsreader", Georgia, "Times New Roman", serif;
+  --police-texte: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --corps: 18px;  --ligne: 1.65;
+  --taille-titre-1: clamp(38px, 6.4vw, 64px);
+  --taille-titre-2: clamp(28px, 3.8vw, 40px);
+  --taille-titre-3: 23px;
+  --taille-chapo: clamp(19px, 2vw, 21px);
+  --taille-petit: 15px;
+  --taille-etiquette: 13px;
+
+  /* ---------- Formes et espace : séparation au trait, aucune ombre ---------- */
+  --rayon-petit: 2px;    /* boutons, champs */
+  --rayon-grand: 8px;    /* cartes, images */
+  --pas: 8px;
+  --trait: 1px solid var(--bordure);
+  --largeur-max: 1180px;
+  --largeur-texte: 68ch;
+  --duree: 200ms;
+}
+/*TOKENS:fin*/
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--fond); color: var(--texte); font: 400 var(--corps)/var(--ligne) var(--police-texte); }
+h1, h2, h3 { font-family: var(--police-titre); font-weight: 500; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: var(--taille-titre-1); line-height: 1.05; letter-spacing: -0.02em; }
+h2 { font-size: var(--taille-titre-2); line-height: 1.12; }
+h3 { font-size: var(--taille-titre-3); line-height: 1.25; }
+p { margin: 0 0 calc(var(--pas) * 2); }
+a { color: var(--lien); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.cadre { max-width: var(--largeur-max); margin: 0 auto; padding: 0 calc(var(--pas) * 3); }
+
+/* Étiquette : petites capitales espacées, l'or comme signature */
+.etiquette { display: inline-flex; align-items: center; gap: 12px; font: 600 var(--taille-etiquette)/1.2 var(--police-texte); letter-spacing: 0.16em; text-transform: uppercase; color: var(--or-texte); }
+.etiquette::before { content: ""; width: 28px; height: 1px; background: var(--filet); }
+.sur-nuit .etiquette { color: var(--or-sur-nuit); }
+.sur-nuit .etiquette::before { background: var(--or-sur-nuit); }
+
+/* ---------- Planche : chrome ---------- */
+.planche-titre { padding-top: calc(var(--pas) * 4); padding-bottom: calc(var(--pas) * 2); border-bottom: var(--trait); }
+.planche-titre p { margin: 0; font-size: var(--taille-petit); color: var(--texte-doux); }
+.bloc { padding: calc(var(--pas) * 8) 0; border-bottom: var(--trait); }
+.bloc > .cadre > .etiquette { margin-bottom: calc(var(--pas) * 3); }
+.note { font-size: var(--taille-petit); color: var(--texte-doux); }
+
+/* ---------- En-tête ---------- */
+.entete { background: var(--fond); border-bottom: var(--trait); }
+.entete .cadre { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 80px; }
+.logotype { display: flex; flex-direction: column; text-decoration: none; color: var(--texte); line-height: 1; }
+.logotype b { font: 500 13px/1 var(--police-texte); letter-spacing: 0.24em; text-transform: uppercase; color: var(--texte-doux); }
+.logotype span { margin-top: 6px; font: 500 22px/1 var(--police-titre); letter-spacing: 0.02em; }
+.logotype span::after { content: ""; display: block; width: 32px; height: 1px; margin-top: 8px; background: var(--filet); }
+.menu { display: flex; align-items: center; gap: 32px; }
+.menu a { position: relative; color: var(--texte); text-decoration: none; font: 600 15px/1 var(--police-texte); padding: 14px 0; }
+.menu a.bouton { color: var(--action-texte); padding: 0 22px; margin-left: 8px; }
+.menu a.bouton:hover { background: var(--action-survol); }
+.menu-bouton { display: none; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid var(--texte); border-radius: var(--rayon-petit); background: none; color: var(--texte); font: 600 15px/1 var(--police-texte); }
+.menu a[aria-current="page"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 1px; background: var(--or-texte); }
+
+/* ---------- Boutons ---------- */
+.bouton { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 24px; border-radius: var(--rayon-petit); border: 1px solid transparent; font: 600 16px/1 var(--police-texte); text-decoration: none; cursor: pointer; transition: background var(--duree), color var(--duree), border-color var(--duree); }
+.bouton svg { flex: none; }
+.bouton-action { background: var(--action); color: var(--action-texte); }
+.bouton-action:hover, .bouton-action.survol { background: var(--action-survol); }
+.bouton-action.focus { outline: 2px solid var(--focus); outline-offset: 3px; }
+.bouton-action.presse { background: var(--nuit-950); }
+.bouton-action[disabled] { background: var(--ivoire-200); color: var(--texte-doux); cursor: not-allowed; }
+.bouton-second { background: transparent; color: var(--texte); border-color: var(--texte); }
+.bouton-second:hover { background: var(--fond-alterne); }
+.bouton-discret { background: none; padding: 0 4px; color: var(--lien); text-decoration: underline; text-underline-offset: 4px; min-height: 44px; }
+.bouton-danger { background: transparent; color: var(--erreur); border-color: var(--erreur); }
+.sur-nuit .bouton-action { background: var(--action-sur-nuit); color: var(--action-sur-nuit-texte); }
+.sur-nuit .bouton-action:hover, .sur-nuit .bouton-action.survol { background: var(--action-sur-nuit-survol); }
+.sur-nuit .bouton-action.focus { outline-color: var(--focus-sur-nuit); }
+.sur-nuit .bouton-second { color: var(--texte-sur-nuit); border-color: var(--texte-doux-sur-nuit); }
+.sur-nuit .bouton-second:hover { background: var(--nuit-800); }
+.rangee { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+.etat { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.etat small { font-size: 13px; color: var(--texte-doux); }
+.sur-nuit .etat small { color: var(--texte-doux-sur-nuit); }
+
+/* ---------- Bandeau d'accueil ---------- */
+.sur-nuit { background: var(--fond-nuit); color: var(--texte-sur-nuit); }
+.sur-nuit h1, .sur-nuit h2, .sur-nuit h3 { color: var(--texte-sur-nuit); }
+.accueil { padding: calc(var(--pas) * 12) 0 calc(var(--pas) * 11); }
+.accueil .grille { display: block; }
+.accueil h1 { margin: calc(var(--pas) * 3) 0 calc(var(--pas) * 3); max-width: 15em; }
+.accueil h1 em { font-style: italic; color: var(--or-sur-nuit); }
+.accueil .chapo { font-size: var(--taille-chapo); color: var(--texte-doux-sur-nuit); max-width: 34em; margin-bottom: calc(var(--pas) * 5); }
+.accueil aside { border-top: 1px solid var(--bordure-sur-nuit); margin-top: calc(var(--pas) * 9); padding-top: calc(var(--pas) * 4); }
+.accueil aside dl { margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.accueil aside dt { font: 600 12px/1 var(--police-texte); letter-spacing: 0.16em; text-transform: uppercase; color: var(--or-sur-nuit); margin-bottom: 6px; }
+.accueil aside dd { margin: 0; font-size: 17px; color: var(--texte-sur-nuit); }
+
+/* ---------- Parti pris ---------- */
+.parti-pris { font: italic 400 clamp(24px, 3vw, 34px)/1.3 var(--police-titre); max-width: 26em; margin: 0 0 24px; }
+.interdits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: var(--trait); margin-top: 32px; }
+.interdits div { padding: 20px 24px 4px 0; font-size: var(--taille-petit); color: var(--texte-doux); }
+.interdits b { display: block; color: var(--texte); font-size: 16px; margin-bottom: 4px; }
+
+/* ---------- Typographie ---------- */
+.echelle { border-top: var(--trait); }
+.echelle .ligne { display: grid; grid-template-columns: 190px 1fr; gap: 32px; padding: 24px 0; border-bottom: var(--trait); align-items: baseline; }
+.echelle .ligne > span:first-child { font-size: 13px; color: var(--texte-doux); line-height: 1.5; }
+.echelle .ligne > span:first-child b { display: block; color: var(--texte); font-size: 14px; }
+
+/* ---------- Palette ---------- */
+.familles { display: grid; gap: 40px; }
+.famille h3 { font-size: 19px; margin-bottom: 4px; }
+.famille > p { font-size: var(--taille-petit); color: var(--texte-doux); margin-bottom: 14px; }
+.marches { display: grid; grid-template-columns: repeat(11, 1fr); border-radius: var(--rayon-grand); overflow: hidden; border: var(--trait); }
+.marches.six { grid-template-columns: repeat(6, 1fr); }
+.marche { height: 84px; padding: 8px 10px; display: flex; flex-direction: column; justify-content: flex-end; font: 600 11px/1.3 var(--police-texte); }
+.marche small { font-weight: 400; opacity: 0.85; }
+.roles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 8px; }
+.role { border: var(--trait); border-radius: var(--rayon-grand); overflow: hidden; background: var(--surface); }
+.role .ech { height: 72px; display: flex; align-items: center; padding: 0 16px; font: 500 20px/1 var(--police-titre); }
+.role div:last-child { padding: 12px 16px; font-size: 13px; line-height: 1.45; color: var(--texte-doux); border-top: var(--trait); }
+.role b { color: var(--texte); font-size: 14px; }
+
+/* ---------- Cartes ---------- */
+.trois { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.carte { background: var(--surface); border: var(--trait); border-radius: var(--rayon-grand); padding: 32px; display: flex; flex-direction: column; }
+.carte .num { font: 400 15px/1 var(--police-titre); color: var(--or-texte); letter-spacing: 0.06em; }
+.carte .num::after { content: ""; display: block; width: 24px; height: 1px; background: var(--filet); margin: 14px 0 22px; }
+.carte h3 { margin-bottom: 12px; }
+.carte p { font-size: 17px; color: var(--texte-doux); }
+.carte .suite { margin-top: auto; font-weight: 600; font-size: 15px; display: inline-flex; gap: 8px; align-items: center; }
+.publication { padding: 0; overflow: hidden; }
+.publication .visuel { aspect-ratio: 16 / 9; background: var(--nuit-800); display: flex; align-items: flex-end; padding: 20px; }
+.publication .visuel span { font: italic 400 15px/1.3 var(--police-titre); color: var(--texte-doux-sur-nuit); }
+.publication .corps { padding: 24px 28px 28px; display: flex; flex-direction: column; flex: 1; }
+.meta { font-size: 14px; color: var(--texte-doux); margin-bottom: 10px; }
+.meta b { color: var(--or-texte); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-size: 12px; }
+.vide { border: 1px dashed var(--ivoire-400); background: transparent; align-items: flex-start; justify-content: center; }
+.vide svg { color: var(--or-texte); margin-bottom: 16px; }
+
+/* ---------- Champs ---------- */
+.formulaire { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; max-width: 900px; }
+.champ label { display: block; font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+.champ input, .champ select, .champ textarea { width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid var(--bordure-champ); border-radius: var(--rayon-petit); background: var(--surface); color: var(--texte); font: 400 17px/1.4 var(--police-texte); }
+.champ textarea { min-height: 120px; resize: vertical; }
+.champ input:focus, .champ select:focus, .champ textarea:focus, .champ .focus { outline: 2px solid var(--focus); outline-offset: 1px; border-color: var(--texte); }
+.champ .aide { display: block; margin-top: 6px; font-size: 14px; color: var(--texte-doux); }
+.champ.erreur input { border-color: var(--erreur); border-width: 2px; }
+.champ.erreur .aide { color: var(--erreur); display: flex; gap: 6px; align-items: center; }
+.champ input[disabled] { background: var(--fond-alterne); color: var(--texte-doux); border-color: var(--ivoire-300); }
+.case { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; color: var(--texte-doux); grid-column: 1 / -1; }
+.case input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--nuit-900); flex: none; }
+
+/* ---------- Messages ---------- */
+.messages { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.message { display: flex; gap: 14px; padding: 16px 20px; border-left: 3px solid currentColor; background: var(--surface); border-radius: 0 var(--rayon-petit) var(--rayon-petit) 0; font-size: 16px; }
+.message p { margin: 0; color: var(--texte); }
+.message svg { flex: none; margin-top: 2px; }
+.m-succes { color: var(--succes); } .m-attention { color: var(--attention); } .m-erreur { color: var(--erreur); } .m-info { color: var(--nuit-600); }
+
+/* ---------- Pied ---------- */
+.pied { background: var(--fond-nuit-profond); color: var(--texte-doux-sur-nuit); padding: 64px 0 32px; font-size: 16px; }
+.pied .colonnes { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 48px; padding-bottom: 40px; border-bottom: 1px solid var(--bordure-sur-nuit); }
+.pied h2 { font: 600 12px/1 var(--police-texte); letter-spacing: 0.16em; text-transform: uppercase; color: var(--or-sur-nuit); margin-bottom: 18px; }
+.pied ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.pied a { color: var(--texte-sur-nuit); text-decoration: none; }
+.pied .logotype span { color: var(--texte-sur-nuit); }
+.pied .logotype b { color: var(--texte-doux-sur-nuit); }
+.pied .bas { display: flex; justify-content: space-between; padding-top: 24px; font-size: 14px; }
+
+@media (max-width: 1100px) {
+  .menu { display: none; }
+  .menu-bouton { display: inline-flex; }
+}
+@media (max-width: 900px) {
+  .accueil .grille, .trois, .formulaire, .messages, .interdits, .pied .colonnes { grid-template-columns: 1fr; }
+  .accueil aside { margin-top: calc(var(--pas) * 6); }
+  .accueil aside dl { grid-template-columns: 1fr; gap: 20px; }
+  .roles { grid-template-columns: 1fr 1fr; }
+  .marches { grid-template-columns: repeat(6, 1fr); }
+  .echelle .ligne { grid-template-columns: 1fr; gap: 8px; }
+}
+@media (max-width: 420px) {
+  .logotype span { font-size: 19px; }
+  .logotype b { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="cadre planche-titre">
+  <span class="etiquette">Planche d'identité · v2</span>
+  <p>Modèle de site juridique, thème du CABINET AFFOUM ARMAND LAMBERT. Les textes sont des exemples de mise en forme : aucun n'engage le cabinet.</p>
+</div>
+
+<!-- 1. Navigation -->
+<header class="entete">
+  <div class="cadre">
+    <a class="logotype" href="#"><b>Cabinet</b><span>Affoum Armand Lambert</span></a>
+    <nav class="menu" aria-label="Menu principal">
+      <a href="#" aria-current="page">Accueil</a>
+      <a href="#">Le Cabinet</a>
+      <a href="#">Domaines de compétences</a>
+      <a href="#">Publications</a>
+      <a href="#">Contact</a>
+      <a class="bouton bouton-action" href="#">Prendre rendez-vous</a>
+    </nav>
+    <button class="menu-bouton" type="button" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+  </div>
+</header>
+
+<!-- 2. Bandeau d'accueil -->
+<section class="sur-nuit accueil">
+  <div class="cadre grille">
+    <div>
+      <span class="etiquette">Cabinet d'avocats · Abidjan</span>
+      <h1>Vos affaires, traitées avec <em>rigueur</em> et discrétion.</h1>
+      <p class="chapo">Texte d'exemple : une phrase qui dit pour qui travaille le cabinet et dans quels domaines, rédigée avec lui.</p>
+      <div class="rangee">
+        <a class="bouton bouton-action" href="#">Prendre rendez-vous</a>
+        <a class="bouton bouton-second" href="#">Nos domaines de compétences</a>
+      </div>
+    </div>
+    <aside>
+      <dl>
+        <div><dt>Siège</dt><dd>Abidjan, Côte d'Ivoire</dd></div>
+        <div><dt>Téléphone</dt><dd>À fournir par le cabinet</dd></div>
+        <div><dt>Horaires</dt><dd>À fournir par le cabinet</dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<!-- 3. Parti pris -->
+<section class="bloc">
+  <div class="cadre">
+    <span class="etiquette">Le parti pris</span>
+    <p class="parti-pris">« Un acte bien rédigé : composé avec rigueur, sobre et lisible, où l'or ne sert qu'à signer. »</p>
+    <p class="note">À faire ressentir : <b>confiance</b> et <b>discrétion</b>. Densité aérée : on consulte ce site quelques minutes, souvent avant un premier rendez-vous.</p>
+    <div class="interdits">
+      <div><b>Pas de cliché du droit</b>Ni balance, ni colonnes, ni marteau de juge.</div>
+      <div><b>Pas d'or brillant</b>Un laiton mat, en filets fins ; jamais de dégradé métallique.</div>
+      <div><b>Pas d'ombres ni d'effets</b>On sépare au trait, comme les paragraphes d'un acte.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Typographie -->
+<section class="bloc">
+  <div class="cadre">
+    <span class="etiquette">Typographie · Newsreader &amp; Source Sans 3</span>
+    <div class="echelle">
+      <div class="ligne"><span><b>titre-1</b>Newsreader 500 · 38→64 px</span><h1>Conseil, contentieux, médiation.</h1></div>
+      <div class="ligne"><span><b>titre-2</b>Newsreader 500 · 28→40 px</span><h2>Domaines de compétences</h2></div>
+      <div class="ligne"><span><b>titre-3</b>Newsreader 500 · 23 px</span><h3>Droit des sociétés et gouvernance</h3></div>
+      <div class="ligne"><span><b>chapô</b>Source Sans 3 400 · 19→21 px</span><p style="font-size:var(--taille-chapo);margin:0">Le cabinet accompagne entreprises et particuliers, du conseil en amont jusqu'à la défense de leurs intérêts devant les juridictions.</p></div>
+      <div class="ligne"><span><b>texte</b>Source Sans 3 400 · 18 px / 1,65</span><p style="margin:0;max-width:var(--largeur-texte)">Chaque dossier fait l'objet d'une étude préalable : les faits, les pièces, les délais. Nous vous exposons ensuite, par écrit, les options qui s'offrent à vous et leurs conséquences. Œuvre, Ça, À, É : « les accents et guillemets français » s'affichent correctement.</p></div>
+      <div class="ligne"><span><b>petit</b>Source Sans 3 400 · 15 px</span><p style="font-size:var(--taille-petit);margin:0;color:var(--texte-doux)">Publié le 12 mars · Lecture : 6 minutes</p></div>
+      <div class="ligne"><span><b>étiquette</b>Source Sans 3 600 · 13 px · capitales</span><span class="etiquette" style="font-size:var(--taille-etiquette)">Publications</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Palette -->
+<section class="bloc" style="background:var(--fond-alterne)">
+  <div class="cadre">
+    <span class="etiquette">Couleurs · imposées par le cabinet, construites en gammes</span>
+    <div class="familles">
+      <div class="famille">
+        <h3>Bleu nuit, l'encre</h3>
+        <p>Structure, titres, texte, action principale.</p>
+        <div class="marches">
+          <div class="marche" style="background:var(--nuit-50);color:var(--nuit-900)">50<small>#F3F5F9</small></div>
+          <div class="marche" style="background:var(--nuit-100);color:var(--nuit-900)">100<small>#E4E8F0</small></div>
+          <div class="marche" style="background:var(--nuit-200);color:var(--nuit-900)">200<small>#C7CFDD</small></div>
+          <div class="marche" style="background:var(--nuit-300);color:var(--nuit-900)">300<small>#9DAAC0</small></div>
+          <div class="marche" style="background:var(--nuit-400);color:var(--ivoire-50)">400<small>#6F7F9C</small></div>
+          <div class="marche" style="background:var(--nuit-500);color:var(--ivoire-50)">500<small>#4D5E7E</small></div>
+          <div class="marche" style="background:var(--nuit-600);color:var(--ivoire-50)">600<small>#374764</small></div>
+          <div class="marche" style="background:var(--nuit-700);color:var(--ivoire-50)">700<small>#28374F</small></div>
+          <div class="marche" style="background:var(--nuit-800);color:var(--ivoire-50)">800<small>#1C2A40</small></div>
+          <div class="marche" style="background:var(--nuit-900);color:var(--ivoire-50)">900<small>#131F33</small></div>
+          <div class="marche" style="background:var(--nuit-950);color:var(--ivoire-50)">950<small>#0B1424</small></div>
+        </div>
+      </div>
+      <div class="famille">
+        <h3>Or, la signature</h3>
+        <p>Filets, numéros, étiquettes, action sur fond nuit. Jamais en grand aplat.</p>
+        <div class="marches">
+          <div class="marche" style="background:var(--or-50);color:var(--nuit-900)">50<small>#FBF7EE</small></div>
+          <div class="marche" style="background:var(--or-100);color:var(--nuit-900)">100<small>#F4EBD5</small></div>
+          <div class="marche" style="background:var(--or-200);color:var(--nuit-900)">200<small>#E8D6AC</small></div>
+          <div class="marche" style="background:var(--or-300);color:var(--nuit-900)">300<small>#D9BE80</small></div>
+          <div class="marche" style="background:var(--or-400);color:var(--nuit-900)">400<small>#C9A65C</small></div>
+          <div class="marche" style="background:var(--or-500);color:var(--nuit-900)">500<small>#B48E45</small></div>
+          <div class="marche" style="background:var(--or-600);color:var(--ivoire-50)">600<small>#97743A</small></div>
+          <div class="marche" style="background:var(--or-700);color:var(--ivoire-50)">700<small>#7A5D31</small></div>
+          <div class="marche" style="background:var(--or-800);color:var(--ivoire-50)">800<small>#5E4828</small></div>
+          <div class="marche" style="background:var(--or-900);color:var(--ivoire-50)">900<small>#43341F</small></div>
+          <div class="marche" style="background:var(--or-950);color:var(--ivoire-50)">950<small>#2A2014</small></div>
+        </div>
+      </div>
+      <div class="famille">
+        <h3>Ivoire, le papier</h3>
+        <p>Fonds et filets. Neutres teintés chauds, jamais de gris pur.</p>
+        <div class="marches six">
+          <div class="marche" style="background:var(--ivoire-50);color:var(--nuit-900)">50<small>#FBF9F4</small></div>
+          <div class="marche" style="background:var(--ivoire-100);color:var(--nuit-900)">100<small>#F5F1E8</small></div>
+          <div class="marche" style="background:var(--ivoire-200);color:var(--nuit-900)">200<small>#E8E2D5</small></div>
+          <div class="marche" style="background:var(--ivoire-300);color:var(--nuit-900)">300<small>#D3CBBB</small></div>
+          <div class="marche" style="background:var(--ivoire-400);color:var(--nuit-900)">400<small>#B3AA98</small></div>
+          <div class="marche" style="background:var(--ivoire-500);color:var(--nuit-900)">500<small>#8F8775</small></div>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-size:19px;margin-bottom:12px">Contrastes vérifiés</h3>
+        <div class="roles">
+          <div class="role"><div class="ech" style="background:var(--fond);color:var(--texte)">Texte</div><div><b>15,7:1</b> · nuit-900 sur ivoire</div></div>
+          <div class="role"><div class="ech" style="background:var(--fond);color:var(--texte-doux)">Texte doux</div><div><b>6,2:1</b> · nuit-500 sur ivoire</div></div>
+          <div class="role"><div class="ech" style="background:var(--fond);color:var(--or-texte)">Étiquette or</div><div><b>5,8:1</b> · or-700 sur ivoire</div></div>
+          <div class="role"><div class="ech" style="background:var(--fond-nuit);color:var(--or-sur-nuit)">Or sur nuit</div><div><b>7,2:1</b> · or-400 sur nuit-900</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Boutons -->
+<section class="bloc">
+  <div class="cadre">
+    <span class="etiquette">Boutons</span>
+    <div class="rangee" style="gap:32px;margin-bottom:40px">
+      <div class="etat"><button class="bouton bouton-action">Prendre rendez-vous</button><small>Repos</small></div>
+      <div class="etat"><button class="bouton bouton-action survol">Prendre rendez-vous</button><small>Survol</small></div>
+      <div class="etat"><button class="bouton bouton-action focus">Prendre rendez-vous</button><small>Focus clavier</small></div>
+      <div class="etat"><button class="bouton bouton-action presse">Prendre rendez-vous</button><small>Pressé</small></div>
+      <div class="etat"><button class="bouton bouton-action" disabled>Prendre rendez-vous</button><small>Désactivé</small></div>
+    </div>
+    <div class="rangee" style="gap:32px">
+      <div class="etat"><a class="bouton bouton-second" href="#">Découvrir le cabinet</a><small>Secondaire</small></div>
+      <div class="etat"><a class="bouton bouton-discret" href="#">Lire la publication</a><small>Discret</small></div>
+      <div class="etat"><button class="bouton bouton-danger">Effacer le message</button><small>Danger</small></div>
+    </div>
+  </div>
+</section>
+<section class="sur-nuit" style="padding:48px 0">
+  <div class="cadre">
+    <div class="rangee" style="gap:32px">
+      <div class="etat"><a class="bouton bouton-action" href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Écrire sur WhatsApp</a><small>Action sur fond nuit</small></div>
+      <div class="etat"><a class="bouton bouton-action focus" href="#">Écrire sur WhatsApp</a><small>Focus clavier</small></div>
+      <div class="etat"><a class="bouton bouton-second" href="#">Appeler le cabinet</a><small>Secondaire sur nuit</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Cartes -->
+<section class="bloc" style="background:var(--fond-alterne)">
+  <div class="cadre">
+    <span class="etiquette">Cartes · domaine, publication, liste vide</span>
+    <div class="trois">
+      <article class="carte">
+        <span class="num">01</span>
+        <h3>Droit des affaires</h3>
+        <p>Exemple de mise en forme : constitution de sociétés, contrats commerciaux, accompagnement des dirigeants. Le contenu réel sera fourni par le cabinet.</p>
+        <a class="suite" href="#">En savoir plus <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <article class="carte publication">
+        <div class="visuel"><span>Image de la publication</span></div>
+        <div class="corps">
+          <p class="meta"><b>Note juridique</b> · 12 mars · 6 min</p>
+          <h3>Titre d'exemple d'une publication du cabinet</h3>
+          <p>Le résumé tient en deux ou trois lignes et dit au lecteur ce qu'il va apprendre.</p>
+          <a class="suite" href="#">Lire la publication <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="carte vide">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
+        <h3>Les publications arrivent bientôt</h3>
+        <p>Le cabinet n'a encore rien publié ici. En attendant, vous pouvez nous poser votre question directement.</p>
+        <a class="bouton bouton-second" href="#">Nous écrire</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Champs -->
+<section class="bloc">
+  <div class="cadre">
+    <span class="etiquette">Champs · formulaire de prise de contact</span>
+    <form class="formulaire" onsubmit="return false">
+      <div class="champ"><label for="c1">Nom et prénom</label><input id="c1" value="Kouassi Aya"></div>
+      <div class="champ"><label for="c2">Téléphone ou WhatsApp</label><input id="c2" class="focus" placeholder="+225 …"><span class="aide">Avec l'indicatif du pays. Focus clavier affiché.</span></div>
+      <div class="champ erreur"><label for="c3">Email</label><input id="c3" value="kouassi.aya@" aria-invalid="true"><span class="aide"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>Cette adresse est incomplète : il manque le domaine.</span></div>
+      <div class="champ"><label for="c4">Objet</label><select id="c4"><option>Demande de rendez-vous</option><option>Question sur un dossier</option></select></div>
+      <div class="champ"><label for="c5">Référence du dossier</label><input id="c5" value="Attribuée par le cabinet" disabled></div>
+      <div class="champ"><label for="c6">Votre message</label><textarea id="c6">Décrivez votre situation en quelques lignes.</textarea></div>
+      <label class="case"><input type="checkbox" checked> J'accepte que le cabinet utilise ces informations pour me répondre. Elles restent couvertes par le secret professionnel.</label>
+    </form>
+  </div>
+</section>
+
+<!-- 9. Messages -->
+<section class="bloc" style="background:var(--fond-alterne)">
+  <div class="cadre">
+    <span class="etiquette">Messages</span>
+    <div class="messages">
+      <div class="message m-succes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><p>Votre message a bien été envoyé. Le cabinet vous répond sous deux jours ouvrés.</p></div>
+      <div class="message m-info"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><p>Ne joignez pas de pièce confidentielle à ce premier message.</p></div>
+      <div class="message m-attention"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3 2 21h20zM12 10v4M12 17h.01"/></svg><p>Le cabinet sera fermé du 24 décembre au 2 janvier.</p></div>
+      <div class="message m-erreur"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg><p>L'envoi a échoué. Vérifiez votre connexion ou écrivez-nous sur WhatsApp.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. Pied de page -->
+<footer class="pied">
+  <div class="cadre">
+    <div class="colonnes">
+      <div>
+        <a class="logotype" href="#"><b>Cabinet</b><span>Affoum Armand Lambert</span></a>
+        <p style="margin-top:20px;max-width:28em">Abidjan, Côte d'Ivoire.</p>
+      </div>
+      <div>
+        <h2>Le site</h2>
+        <ul><li><a href="#">Le Cabinet</a></li><li><a href="#">Domaines de compétences</a></li><li><a href="#">Publications</a></li><li><a href="#">Contact</a></li></ul>
+      </div>
+      <div>
+        <h2>Informations</h2>
+        <ul><li><a href="#">Mentions légales</a></li><li><a href="#">Confidentialité</a></li></ul>
+      </div>
+    </div>
+    <div class="bas"><span>© 2026 CABINET AFFOUM ARMAND LAMBERT</span><span>Abidjan</span></div>
+  </div>
+</footer>
+</body>
+</html>

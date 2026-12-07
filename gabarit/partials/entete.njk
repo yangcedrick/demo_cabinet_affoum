@@ -1,0 +1,20 @@
+{%- from "icones.njk" import icone -%}
+{%- set rubriques = [
+  { url: "/", nom: "Accueil" },
+  { url: "/le-cabinet/", nom: "Le Cabinet" },
+  { url: "/domaines-de-competences/", nom: "Domaines de compétences" },
+  { url: "/publications/", nom: "Publications" },
+  { url: "/contact/", nom: "Contact" }
+] -%}
+<header class="entete">
+  <div class="cadre">
+    {% include "logotype.njk" %}
+    <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="menu">{{ icone("menu") }}<span>Menu</span></button>
+    <nav class="menu" id="menu" aria-label="Menu principal">
+      {%- for r in rubriques %}
+      <a href="{{ r.url }}"{% if page.url | actif(r.url) %} aria-current="page"{% endif %}>{{ r.nom }}</a>
+      {%- endfor %}
+      <a class="bouton bouton-action" href="/contact/">Prendre rendez-vous</a>
+    </nav>
+  </div>
+</header>

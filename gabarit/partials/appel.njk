@@ -1,0 +1,17 @@
+{%- from "icones.njk" import icone -%}
+{%- from "liens.njk" import lienWhatsapp, lienTelephone -%}
+{#- L'appel final, en bas des pages. -#}
+<section class="sur-nuit appel" aria-labelledby="appel-titre">
+  <div class="cadre">
+    <div>
+      <span class="etiquette">Prendre contact</span>
+      <h2 id="appel-titre">Exposez-nous votre situation.</h2>
+      <p>Un premier échange permet de comprendre votre demande et de vous indiquer comment le cabinet peut vous accompagner.</p>
+    </div>
+    <div class="rangee">
+      {% if cabinet.coordonnees.whatsapp %}<a class="bouton bouton-action" href="{{ lienWhatsapp(cabinet) }}">{{ icone("whatsapp") }}Écrire sur WhatsApp</a>{% endif %}
+      {% if cabinet.coordonnees.telephone %}<a class="bouton bouton-second" href="{{ lienTelephone(cabinet) }}">{{ icone("telephone") }}Appeler le cabinet</a>{% endif %}
+      {% if not cabinet.coordonnees.whatsapp and not cabinet.coordonnees.telephone %}<a class="bouton bouton-action" href="/contact/">Nous contacter</a>{% endif %}
+    </div>
+  </div>
+</section>

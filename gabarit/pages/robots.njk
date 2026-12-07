@@ -1,0 +1,9 @@
+---
+permalink: /robots.txt
+eleventyExcludeFromCollections: true
+---
+User-agent: *
+{% if cabinet.demonstration %}Disallow: /
+{% else %}Allow: /
+{% if cabinet.url_site %}Sitemap: {{ cabinet.url_site | replace(r/\/$/, '') }}/sitemap.xml
+{% endif %}{% endif %}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="{{ cabinet.langue or 'fr' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- set titreComplet = (titre + " | " + cabinet.nom) if titre and page.url != "/" else (cabinet.nom + ((" | " + cabinet.activite) if cabinet.activite else "")) %}
+{%- set descriptionPage = description or cabinet.description %}
+<title>{{ titreComplet }}</title>
+{% if descriptionPage %}<meta name="description" content="{{ descriptionPage }}">{% endif %}
+{% if cabinet.url_site %}<link rel="canonical" href="{{ cabinet.url_site | replace(r/\/$/, '') }}{{ page.url }}">{% endif %}
+<meta property="og:type" content="{{ 'article' if typePage == 'article' else 'website' }}">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="{{ cabinet.nom }}">
+<meta property="og:title" content="{{ titreComplet }}">
+{% if descriptionPage %}<meta property="og:description" content="{{ descriptionPage }}">{% endif %}
+{% if cabinet.demonstration or horsPlan %}<meta name="robots" content="noindex">{% endif %}
+<meta name="theme-color" content="#131F33">
+<link rel="icon" href="/{{ cabinet.favicon or 'favicon.svg' }}"{% if not cabinet.favicon %} type="image/svg+xml"{% endif %}>
+{%- set imagePartage = (pub.image if (typePage == 'article' and pub and pub.image) else cabinet.image_partage) %}
+{% if imagePartage and cabinet.url_site %}<meta property="og:image" content="{{ cabinet.url_site | replace(r/\/$/, '') }}{{ imagePartage | imageUrl(1200) }}">
+<meta name="twitter:card" content="summary_large_image">{% endif %}
+{% if cabinet.theme and cabinet.theme.google_fonts %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?{{ cabinet.theme.google_fonts }}&display=swap">
+<style>{% cssEnLigne "sans-polices" %}</style>
+{% else %}
+<link rel="preload" href="/polices/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/polices/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>{% cssEnLigne %}</style>
+{% endif %}
+{% include "donnees-structurees.njk" %}
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+{% if cabinet.demonstration %}<div class="bandeau-demo" role="note">Site de démonstration : le cabinet et tous les contenus sont fictifs.</div>{% endif %}
+{% include "entete.njk" %}
+<main id="contenu">
+{{ content | safe }}
+</main>
+{% include "pied.njk" %}
+<script src="/js/menu.js" defer></script>
+</body>
+</html>

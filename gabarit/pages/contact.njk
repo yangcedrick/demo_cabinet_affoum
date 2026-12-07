@@ -1,0 +1,36 @@
+---
+layout: base.njk
+permalink: /contact/
+titre: Contact
+---
+{%- from "icones.njk" import icone -%}
+{%- from "liens.njk" import lienWhatsapp, lienTelephone, lienNumero, lienEmail -%}
+{%- set c = cabinet.coordonnees -%}
+<section class="tete-page">
+  <div class="cadre">
+    <span class="etiquette">Contact</span>
+    <h1>Prendre rendez-vous avec le cabinet</h1>
+    <p class="chapo">Exposez brièvement votre situation : le cabinet vous répond pour convenir d'un rendez-vous.</p>
+    {% if c.whatsapp or c.telephone or c.email %}
+    <div class="rangee" style="margin-top:40px">
+      {% if c.whatsapp %}<a class="bouton bouton-action" href="{{ lienWhatsapp(cabinet) }}">{{ icone("whatsapp") }}Écrire sur WhatsApp</a>{% endif %}
+      {% if c.telephone %}<a class="bouton bouton-second" href="{{ lienTelephone(cabinet) }}">{{ icone("telephone") }}Appeler</a>{% endif %}
+      {% if c.email %}<a class="bouton bouton-second" href="{{ lienEmail(cabinet) }}?subject={{ 'Demande de rendez-vous' | encoder }}">{{ icone("email") }}Écrire un email</a>{% endif %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+<section class="section">
+  <div class="cadre">
+    <div class="contacts">
+      {% if c.telephone %}<div class="contact-ligne"><div class="picto">{{ icone("telephone") }}</div><div><span class="etiquette">Téléphone</span><p><a href="{{ lienTelephone(cabinet) }}">{{ c.telephone }}</a>{% if c.telephone_2 %}<br><a href="{{ lienNumero(c.telephone_2) }}">{{ c.telephone_2 }}</a>{% endif %}{% if c.fax %}<br><span class="secondaire">Fax : {{ c.fax }}</span>{% endif %}</p></div></div>{% endif %}
+      {% if c.whatsapp %}<div class="contact-ligne"><div class="picto">{{ icone("whatsapp") }}</div><div><span class="etiquette">WhatsApp</span><p><a href="{{ lienWhatsapp(cabinet) }}">{{ c.whatsapp }}</a></p></div></div>{% endif %}
+      {% if c.email %}<div class="contact-ligne"><div class="picto">{{ icone("email") }}</div><div><span class="etiquette">Email</span><p><a href="{{ lienEmail(cabinet) }}">{{ c.email }}</a></p></div></div>{% endif %}
+      {% if c.adresse or c.ville %}<div class="contact-ligne"><div class="picto">{{ icone("lieu") }}</div><div><span class="etiquette">Adresse</span><p>{% if c.adresse %}{{ c.adresse }}<br>{% endif %}{{ c.ville }}{% if c.pays %}, {{ c.pays }}{% endif %}{% if c.lien_carte %}<br><a href="{{ c.lien_carte }}" rel="noopener">Voir sur la carte</a>{% endif %}</p></div></div>{% endif %}
+      {% if c.horaires %}<div class="contact-ligne"><div class="picto">{{ icone("horloge") }}</div><div><span class="etiquette">Horaires</span><p>{{ c.horaires }}</p></div></div>{% endif %}
+    </div>
+    {% if not (c.telephone or c.whatsapp or c.email) %}
+    <div class="vide" style="margin-top:32px">{{ icone("document", 28) }}<h2>Coordonnées à venir</h2><p>Les moyens de joindre le cabinet seront publiés ici très prochainement.</p></div>
+    {% endif %}
+  </div>
+</section>

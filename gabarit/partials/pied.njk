@@ -1,0 +1,52 @@
+{%- from "icones.njk" import icone -%}
+{%- from "liens.njk" import lienWhatsapp, lienTelephone, lienNumero, lienEmail -%}
+{%- set c = cabinet.coordonnees -%}
+{%- set reseaux = [
+  { cle: "linkedin", nom: "LinkedIn" },
+  { cle: "facebook", nom: "Facebook" },
+  { cle: "x", nom: "X" },
+  { cle: "youtube", nom: "YouTube" }
+] -%}
+<footer class="pied">
+  <div class="cadre">
+    <div class="colonnes">
+      <div class="pied-identite">
+        {% include "logotype.njk" %}
+        {% if cabinet.description %}<p>{{ cabinet.description }}</p>{% endif %}
+        <ul class="reseaux">
+          {%- for r in reseaux %}{% if cabinet.reseaux and cabinet.reseaux[r.cle] %}
+          <li><a href="{{ cabinet.reseaux[r.cle] }}" aria-label="{{ cabinet.nom }} sur {{ r.nom }}" rel="noopener">{{ icone(r.cle) }}</a></li>
+          {%- endif %}{% endfor %}
+        </ul>
+      </div>
+      <div>
+        <h2>Nous joindre</h2>
+        <ul>
+          {% if c.adresse or c.ville %}<li>{% if c.adresse %}{{ c.adresse }}<br>{% endif %}{{ c.ville }}{% if c.pays %}, {{ c.pays }}{% endif %}</li>{% endif %}
+          {% if c.telephone %}<li><a href="{{ lienTelephone(cabinet) }}">{{ c.telephone }}</a></li>{% endif %}
+          {% if c.telephone_2 %}<li><a href="{{ lienNumero(c.telephone_2) }}">{{ c.telephone_2 }}</a></li>{% endif %}
+          {% if c.fax %}<li>Fax : {{ c.fax }}</li>{% endif %}
+          {% if c.whatsapp %}<li><a href="{{ lienWhatsapp(cabinet) }}">WhatsApp</a></li>{% endif %}
+          {% if c.email %}<li><a href="{{ lienEmail(cabinet) }}">{{ c.email }}</a></li>{% endif %}
+          {% if c.horaires %}<li>{{ c.horaires }}</li>{% endif %}
+        </ul>
+      </div>
+      <div>
+        <h2>Le site</h2>
+        <ul>
+          <li><a href="/le-cabinet/">Le Cabinet</a></li>
+          <li><a href="/domaines-de-competences/">Domaines de compétences</a></li>
+          <li><a href="/publications/">Publications</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          {%- for p in contenu.pagesLegales %}
+          <li><a href="/{{ p.slug }}/">{{ p.titre }}</a></li>
+          {%- endfor %}
+        </ul>
+      </div>
+    </div>
+    <div class="bas">
+      <span>© {{ construction.annee }} {{ cabinet.nom }}</span>
+      {% if c.ville %}<span>{{ c.ville }}{% if c.pays %}, {{ c.pays }}{% endif %}</span>{% endif %}
+    </div>
+  </div>
+</footer>

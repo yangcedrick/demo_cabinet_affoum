@@ -1,0 +1,93 @@
+/* Identité : thème par défaut du modèle juridique (repris de la planche AFFOUM)
+   Parti pris : un acte bien rédigé. Composé avec rigueur, sobre et lisible,
+   où l'or ne sert qu'à signer.
+   Source de vérité : docs/identite/. Recopié dans cabinets/affoum/theme.css. */
+:root {
+  /* Bleu nuit : couleur imposée par le cabinet (contrainte de marque).
+     C'est l'encre de l'acte : structure, titres, texte, action principale. */
+  --nuit-50: #F3F5F9;
+  --nuit-100: #E4E8F0;
+  --nuit-200: #C7CFDD;
+  --nuit-300: #9DAAC0;
+  --nuit-400: #6F7F9C;
+  --nuit-500: #4D5E7E;
+  --nuit-600: #374764;
+  --nuit-700: #28374F;
+  --nuit-800: #1C2A40;
+  --nuit-900: #131F33;
+  --nuit-950: #0B1424;
+
+  /* Or : couleur imposée. Un laiton mat, pas un doré brillant.
+     La signature : filets, numéros, action sur fond nuit. Jamais en aplat large. */
+  --or-50: #FBF7EE;
+  --or-100: #F4EBD5;
+  --or-200: #E8D6AC;
+  --or-300: #D9BE80;
+  --or-400: #C9A65C;
+  --or-500: #B48E45;
+  --or-600: #97743A;
+  --or-700: #7A5D31;
+  --or-800: #5E4828;
+  --or-900: #43341F;
+  --or-950: #2A2014;
+
+  /* Ivoire : couleur imposée. Le papier de l'acte, neutres teintés chauds (42°). */
+  --ivoire-50: #FBF9F4;
+  --ivoire-100: #F5F1E8;
+  --ivoire-200: #E8E2D5;
+  --ivoire-300: #D3CBBB;
+  --ivoire-400: #B3AA98;
+  --ivoire-500: #8F8775;
+
+  /* Sens, accordés à la palette */
+  --succes: #2F6B4F;  --attention: #8A5A12;  --erreur: #A23B2C;
+
+  /* ---------- Rôles : ce que le code emploie réellement ---------- */
+  /* Sur fond clair */
+  --fond: var(--ivoire-50);
+  --fond-alterne: var(--ivoire-100);
+  --surface: #FFFEFB;
+  --texte: var(--nuit-900);
+  --texte-doux: var(--nuit-500);
+  --bordure: var(--ivoire-300);
+  --bordure-champ: var(--nuit-400);
+  --lien: var(--nuit-700);
+  --or-texte: var(--or-700);        /* étiquettes dorées sur ivoire : 5.8:1 */
+  --filet: var(--or-500);           /* décoratif uniquement */
+  --action: var(--nuit-900);
+  --action-texte: var(--ivoire-50);
+  --action-survol: var(--nuit-700);
+  --focus: var(--or-600);           /* anneau de focus : 4.1:1 sur ivoire */
+
+  /* Sur fond nuit (bandeau d'accueil, appel final, pied de page) */
+  --fond-nuit: var(--nuit-900);
+  --fond-nuit-profond: var(--nuit-950);
+  --texte-sur-nuit: var(--ivoire-50);
+  --texte-doux-sur-nuit: var(--nuit-200);
+  --or-sur-nuit: var(--or-400);
+  --bordure-sur-nuit: var(--nuit-700);
+  --action-sur-nuit: var(--or-400);
+  --action-sur-nuit-texte: var(--nuit-900);
+  --action-sur-nuit-survol: var(--or-300);
+  --focus-sur-nuit: var(--or-300);
+
+  /* ---------- Typographie ---------- */
+  --police-titre: "Newsreader", Georgia, "Times New Roman", serif;
+  --police-texte: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --corps: 18px;  --ligne: 1.65;
+  --taille-titre-1: clamp(38px, 6.4vw, 64px);
+  --taille-titre-2: clamp(28px, 3.8vw, 40px);
+  --taille-titre-3: 23px;
+  --taille-chapo: clamp(19px, 2vw, 21px);
+  --taille-petit: 15px;
+  --taille-etiquette: 13px;
+
+  /* ---------- Formes et espace : séparation au trait, aucune ombre ---------- */
+  --rayon-petit: 2px;    /* boutons, champs */
+  --rayon-grand: 8px;    /* cartes, images */
+  --pas: 8px;
+  --trait: 1px solid var(--bordure);
+  --largeur-max: 1180px;
+  --largeur-texte: 68ch;
+  --duree: 200ms;
+}

@@ -1,0 +1,40 @@
+{#- Données structurées schema.org (JSON-LD), construites UNIQUEMENT à partir de ce que
+    le cabinet a fourni : un champ vide n'apparaît pas. -#}
+{%- set base = (cabinet.url_site | replace(r/\/$/, '')) if cabinet.url_site else '' -%}
+{%- set c = cabinet.coordonnees -%}
+{%- set org = { "@type": cabinet.type_schema or "LegalService", "name": cabinet.nom } -%}
+{%- if base %}{% set org = org | assigner({ "@id": base + "/#cabinet", "url": base + "/" }) %}{% endif -%}
+{%- set refCabinet = { "@id": base + "/#cabinet" } if base else { "@type": "Organization", "name": cabinet.nom } -%}
+{%- if cabinet.description %}{% set org = org | assigner({ "description": cabinet.description }) %}{% endif -%}
+{%- if c.telephone %}{% set org = org | assigner({ "telephone": c.telephone }) %}{% endif -%}
+{%- if c.fax %}{% set org = org | assigner({ "faxNumber": c.fax }) %}{% endif -%}
+{%- if c.email %}{% set org = org | assigner({ "email": c.email }) %}{% endif -%}
+{%- if cabinet.logo and base %}{% set org = org | assigner({ "logo": base + "/" + cabinet.logo }) %}{% endif -%}
+{%- if c.ville or c.adresse -%}
+  {%- set adresse = { "@type": "PostalAddress" } -%}
+  {%- if c.adresse %}{% set adresse = adresse | assigner({ "streetAddress": c.adresse }) %}{% endif -%}
+  {%- if c.ville %}{% set adresse = adresse | assigner({ "addressLocality": c.ville }) %}{% endif -%}
+  {%- if c.pays %}{% set adresse = adresse | assigner({ "addressCountry": c.pays }) %}{% endif -%}
+  {%- set org = org | assigner({ "address": adresse }) -%}
+{%- endif -%}
+{%- set profils = [] -%}
+{%- for cle, lien in cabinet.reseaux %}{% if lien %}{% set profils = (profils.push(lien), profils) %}{% endif %}{% endfor -%}
+{%- if profils.length %}{% set org = org | assigner({ "sameAs": profils }) %}{% endif -%}
+{%- set graphe = [org] -%}
+{%- if page.url == "/le-cabinet/" -%}
+  {%- for av in cabinet.avocats -%}
+    {%- set personne = { "@type": "Person", "name": av.nom, "worksFor": refCabinet } -%}
+    {%- if av.titre %}{% set personne = personne | assigner({ "jobTitle": av.titre }) %}{% endif -%}
+    {%- set graphe = (graphe.push(personne), graphe) -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- if typePage == "article" and pub -%}
+  {%- set article = { "@type": "Article", "headline": pub.titre, "publisher": refCabinet, "inLanguage": "fr" } -%}
+  {%- if pub.date %}{% set article = article | assigner({ "datePublished": pub.date | dateIso }) %}{% endif -%}
+  {%- if pub.resume %}{% set article = article | assigner({ "description": pub.resume }) %}{% endif -%}
+  {%- if pub.auteur %}{% set article = article | assigner({ "author": { "@type": "Person", "name": pub.auteur } }) %}{% endif -%}
+  {%- if pub.image and base %}{% set article = article | assigner({ "image": base + (pub.image | imageUrl(1200)) }) %}{% endif -%}
+  {%- if base %}{% set article = article | assigner({ "mainEntityOfPage": base + page.url }) %}{% endif -%}
+  {%- set graphe = (graphe.push(article), graphe) -%}
+{%- endif -%}
+<script type="application/ld+json">{{ { "@context": "https://schema.org", "@graph": graphe } | jsonld | safe }}</script>

@@ -1,0 +1,25 @@
+{
+  "projet": "Modèle juridique : CABINET AFFOUM ARMAND LAMBERT",
+  "parti_pris": "Un acte bien rédigé : composé avec rigueur, sobre et lisible, où l'or ne sert qu'à signer.",
+  "sections": {
+    "direction": true,
+    "typo": true,
+    "couleurs": true,
+    "formes": true,
+    "planche": true,
+    "composants": false
+  },
+  "contraintes_marque": [
+    "bleu nuit",
+    "or",
+    "ivoire"
+  ],
+  "contrastes_verifies": [
+    "nuit-900/ivoire-50 15.70",
+    "nuit-500/ivoire-50 6.20",
+    "or-700/ivoire-50 5.81",
+    "or-400/nuit-900 7.15",
+    "nuit-400/surface 4.01",
+    "or-600/ivoire-50 4.09"
+  ]
+}

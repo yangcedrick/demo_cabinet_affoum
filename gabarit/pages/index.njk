@@ -1,0 +1,76 @@
+---
+layout: base.njk
+permalink: /
+---
+{%- from "icones.njk" import icone -%}
+{%- from "liens.njk" import lienTelephone -%}
+{%- set c = cabinet.coordonnees -%}
+{%- set a = cabinet.accueil or {} -%}
+<section class="sur-nuit accueil">
+  <div class="cadre">
+    <span class="etiquette">{% if cabinet.activite %}{{ cabinet.activite }}{% if c.ville %} · {% endif %}{% endif %}{{ c.ville }}</span>
+    <h1>{{ (a.accroche | enLigne | safe) if a.accroche else cabinet.nom }}</h1>
+    {% if a.chapo %}<p class="chapo">{{ a.chapo }}</p>{% endif %}
+    <div class="rangee">
+      <a class="bouton bouton-action" href="/contact/">Prendre rendez-vous</a>
+      {% if contenu.domaines.length %}<a class="bouton bouton-second" href="/domaines-de-competences/">Nos domaines de compétences</a>{% else %}<a class="bouton bouton-second" href="/le-cabinet/">Découvrir le cabinet</a>{% endif %}
+    </div>
+    {% if c.ville or c.telephone or c.horaires %}
+    <dl class="reperes">
+      {% if c.ville %}<div><dt>Siège</dt><dd>{% if c.adresse %}{{ c.adresse }}, {% endif %}{{ c.ville }}{% if c.pays %}, {{ c.pays }}{% endif %}</dd></div>{% endif %}
+      {% if c.telephone %}<div><dt>Téléphone</dt><dd><a href="{{ lienTelephone(cabinet) }}">{{ c.telephone }}</a></dd></div>{% endif %}
+      {% if c.horaires %}<div><dt>Horaires</dt><dd>{{ c.horaires }}</dd></div>{% endif %}
+    </dl>
+    {% endif %}
+  </div>
+</section>
+
+{% if contenu.presentation.meta.resume %}
+<section class="section intro-cabinet">
+  <div class="cadre deux-colonnes">
+    <div>
+      <span class="etiquette">Le Cabinet</span>
+      <h2>{{ contenu.presentation.meta.titre or cabinet.nom }}</h2>
+      <p class="resume">{{ contenu.presentation.meta.resume }}</p>
+      <a class="lien-suite" href="/le-cabinet/">Découvrir le cabinet {{ icone("fleche", 18) }}</a>
+    </div>
+    {% if cabinet.avocats.length %}
+    <aside class="encart">
+      <h2>{{ "L'équipe" if cabinet.avocats.length > 1 else "Votre interlocuteur" }}</h2>
+      <ul>{% for av in cabinet.avocats %}<li><a href="/le-cabinet/#{{ av.nom | slugify }}">{{ av.nom }}{% if av.titre %}, {{ av.titre }}{% endif %}</a></li>{% endfor %}</ul>
+    </aside>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+
+{% if contenu.domaines.length %}
+<section class="section section-alterne">
+  <div class="cadre">
+    <div class="entete-section">
+      <div><span class="etiquette">Domaines de compétences</span><h2>Les matières traitées par le cabinet</h2></div>
+      <a class="lien-suite" href="/domaines-de-competences/">Tous les domaines {{ icone("fleche", 18) }}</a>
+    </div>
+    {% set liste = contenu.domaines | head(6) %}
+    <div class="grille-cartes n{{ liste.length }}">
+      {% for domaine in liste %}{% set rang = loop.index %}{% include "carte-domaine.njk" %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if contenu.publications.length %}
+<section class="section">
+  <div class="cadre">
+    <div class="entete-section">
+      <div><span class="etiquette">Publications</span><h2>Dernières publications</h2></div>
+      <a class="lien-suite" href="/publications/">Toutes les publications {{ icone("fleche", 18) }}</a>
+    </div>
+    <div class="grille-cartes">
+      {% for pub in contenu.publications | head(3) %}{% include "carte-publication.njk" %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% include "appel.njk" %}

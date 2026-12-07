@@ -1,0 +1,39 @@
+---
+layout: base.njk
+pagination:
+  data: contenu.domaines
+  size: 1
+  addAllPagesToCollections: true
+  alias: domaine
+permalink: "/domaines-de-competences/{{ domaine.slug }}/"
+eleventyComputed:
+  titre: "{{ domaine.titre }}"
+  description: "{{ domaine.resume }}"
+---
+{%- from "icones.njk" import icone -%}
+<section class="tete-page">
+  <div class="cadre">
+    <p class="fil"><a href="/domaines-de-competences/">{{ icone("retour", 16) }}Domaines de compétences</a></p>
+    <span class="etiquette">Domaine de compétences</span>
+    <h1>{{ domaine.titre }}</h1>
+    {% if domaine.resume %}<p class="chapo">{{ domaine.resume }}</p>{% endif %}
+  </div>
+</section>
+<section class="section">
+  <div class="cadre deux-colonnes">
+    <div class="prose">
+      {%- if domaine.html %}{{ domaine.html | safe }}{% else %}
+      <p>Le cabinet intervient en {{ domaine.titre | lower }}. Pour savoir comment il peut vous accompagner, exposez votre situation lors d'un premier contact.</p>
+      {%- endif %}
+    </div>
+    <aside class="encart">
+      {% set autres = contenu.domaines | sauf(domaine.slug) %}
+      {% if autres.length %}
+      <h2>Autres domaines</h2>
+      <ul>{% for d in autres %}<li><a href="/domaines-de-competences/{{ d.slug }}/">{{ d.titre }}</a></li>{% endfor %}</ul>
+      {% endif %}
+      <a class="bouton bouton-action" href="/contact/">Exposer votre situation</a>
+    </aside>
+  </div>
+</section>
+{% include "appel.njk" %}

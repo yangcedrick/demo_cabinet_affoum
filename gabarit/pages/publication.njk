@@ -1,0 +1,44 @@
+---
+layout: base.njk
+typePage: article
+pagination:
+  data: contenu.publications
+  size: 1
+  addAllPagesToCollections: true
+  alias: pub
+permalink: "/publications/{{ pub.slug }}/"
+eleventyComputed:
+  titre: "{{ pub.titre }}"
+  description: "{{ pub.resume }}"
+---
+{%- from "icones.njk" import icone -%}
+<article>
+  <header class="tete-page">
+    <div class="cadre">
+      <p class="fil"><a href="/publications/">{{ icone("retour", 16) }}Publications</a></p>
+      <p class="meta">{% if pub.categorie %}<b>{{ pub.categorie }}</b> · {% endif %}{% if pub.date %}<time datetime="{{ pub.date | dateIso }}">{{ pub.date | dateFr }}</time> · {% endif %}{{ pub.lecture }}&nbsp;min de lecture</p>
+      <h1>{{ pub.titre }}</h1>
+      {% if pub.resume %}<p class="chapo">{{ pub.resume }}</p>{% endif %}
+      {% if pub.auteur %}<p class="meta" style="margin-top:24px">Par {{ pub.auteur }}</p>{% endif %}
+    </div>
+  </header>
+  <div class="section">
+    <div class="cadre">
+      {% if pub.image %}{{ pub.image | image(pub.image_alt, "(min-width: 1180px) 1132px, 100vw", { class: "visuel-article", loading: "eager", fetchpriority: "high" }) | safe }}{% endif %}
+      <div class="prose article">
+        {{ pub.html | safe }}
+        {% if cabinet.avertissement_publications %}<p class="avertissement">{{ cabinet.avertissement_publications }}</p>{% endif %}
+      </div>
+    </div>
+  </div>
+</article>
+{% set autres = contenu.publications | sauf(pub.slug) %}
+{% if autres.length %}
+<section class="section section-alterne">
+  <div class="cadre">
+    <div class="entete-section"><div><span class="etiquette">À lire aussi</span></div></div>
+    <div class="grille-cartes">{% for pub in autres | head(3) %}{% include "carte-publication.njk" %}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+{% include "appel.njk" %}

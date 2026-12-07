@@ -1,0 +1,9 @@
+{#- Le logo fourni par le cabinet, sinon le logotype typographique. -#}
+<a class="logotype" href="/">
+  {%- if cabinet.logo %}
+  <img src="/{{ cabinet.logo }}" alt="{{ cabinet.nom }}, accueil" height="48">
+  {%- else %}
+  {%- if cabinet.logotype and cabinet.logotype.ligne_1 %}<b>{{ cabinet.logotype.ligne_1 }}</b>{% endif %}
+  <span>{{ cabinet.logotype.ligne_2 if (cabinet.logotype and cabinet.logotype.ligne_2) else cabinet.nom }}</span>
+  {%- endif %}
+</a>

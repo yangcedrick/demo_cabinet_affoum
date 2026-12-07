@@ -1,0 +1,24 @@
+---
+layout: base.njk
+permalink: /publications/
+titre: Publications
+---
+{%- from "icones.njk" import icone -%}
+<section class="tete-page">
+  <div class="cadre">
+    <span class="etiquette">Publications</span>
+    <h1>Analyses et notes du cabinet</h1>
+  </div>
+</section>
+<section class="section">
+  <div class="cadre">
+    {% if contenu.publications.length %}
+    <div class="grille-cartes">
+      {% set niveauTitre = 2 %}{% for pub in contenu.publications %}{% include "carte-publication.njk" %}{% endfor %}
+    </div>
+    {% else %}
+    <div class="vide">{{ icone("document", 28) }}<h2>Les publications arrivent bientôt</h2><p>Le cabinet n'a encore rien publié ici. En attendant, vous pouvez lui poser votre question directement.</p><a class="bouton bouton-second" href="/contact/">Nous écrire</a></div>
+    {% endif %}
+  </div>
+</section>
+{% include "appel.njk" %}

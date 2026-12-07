@@ -1,0 +1,9 @@
+{%- from "icones.njk" import icone -%}
+{#- Attend : domaine, rang (numéro affiché) -#}
+<article class="carte">
+  <span class="num">{{ rang | deuxChiffres }}</span>
+  {%- set h = "h" + (niveauTitre or 3) %}
+  <{{ h }} class="titre-carte"><a href="/domaines-de-competences/{{ domaine.slug }}/">{{ domaine.titre }}</a></{{ h }}>
+  {% if domaine.resume %}<p>{{ domaine.resume }}</p>{% endif %}
+  <span class="lien-suite" aria-hidden="true">En savoir plus {{ icone("fleche", 18) }}</span>
+</article>

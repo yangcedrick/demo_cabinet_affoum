@@ -1,0 +1,52 @@
+---
+layout: base.njk
+permalink: /le-cabinet/
+titre: Le Cabinet
+eleventyComputed:
+  description: "{{ contenu.presentation.meta.resume }}"
+---
+{%- from "icones.njk" import icone -%}
+<section class="tete-page">
+  <div class="cadre">
+    <span class="etiquette">Le Cabinet</span>
+    <h1>{{ contenu.presentation.meta.titre or cabinet.nom }}</h1>
+    {% if contenu.presentation.meta.resume %}<p class="chapo">{{ contenu.presentation.meta.resume }}</p>{% endif %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="cadre deux-colonnes">
+    <div class="prose">
+      {% if contenu.presentation.html %}
+        {{ contenu.presentation.html | safe }}
+      {% else %}
+        <div class="vide">{{ icone("document", 28) }}<h2>Présentation en cours de rédaction</h2><p>Le cabinet présentera bientôt ici son histoire et sa manière de travailler.</p></div>
+      {% endif %}
+    </div>
+    <aside class="encart">
+      <h2>Rencontrer le cabinet</h2>
+      <p>Un premier rendez-vous permet d'exposer votre situation et de convenir de la suite.</p>
+      <a class="bouton bouton-action" href="/contact/">Prendre rendez-vous</a>
+    </aside>
+  </div>
+</section>
+
+{% if cabinet.avocats.length %}
+<section class="section section-alterne">
+  <div class="cadre">
+    <div class="entete-section"><div><span class="etiquette">{{ "L'équipe" if cabinet.avocats.length > 1 else "Votre interlocuteur" }}</span></div></div>
+    {% for av in cabinet.avocats %}
+    <article class="avocat" id="{{ av.nom | slugify }}">
+      <div class="identite">
+        {% if av.photo %}{{ av.photo | image(av.photo_alt or ('Portrait de ' + av.nom), "(min-width: 900px) 320px, 280px") | safe }}{% endif %}
+        <h3>{{ av.nom }}</h3>
+        {% if av.titre %}<p class="titre">{{ av.titre }}</p>{% endif %}
+      </div>
+      <div class="prose">{{ av.biographie_html | safe }}</div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% include "appel.njk" %}

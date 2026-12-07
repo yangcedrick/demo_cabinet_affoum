@@ -1,0 +1,50 @@
+{
+  "_lisez_moi": "Fiche du CABINET AFFOUM ARMAND LAMBERT. Seules les informations données par le cabinet sont remplies ; un champ vide n'est jamais affiché ni inventé, il est listé à la construction comme information à demander.",
+  "demonstration": false,
+  "nom": "CABINET AFFOUM ARMAND LAMBERT",
+  "logotype": {
+    "ligne_1": "Cabinet",
+    "ligne_2": "Affoum Armand Lambert"
+  },
+  "logo": "",
+  "favicon": "",
+  "image_partage": "",
+  "activite": "Cabinet d'avocats",
+  "description": "Cabinet d'avocats à Abidjan (Marcory Zone 4C), intervenant notamment en droit des affaires, droit civil, droit pénal et droit de la famille.",
+  "langue": "fr",
+  "url_site": "",
+  "accueil": {
+    "_note": "accroche : une phrase ; un mot entre *astérisques* s'affiche en italique doré.",
+    "accroche": "",
+    "chapo": "Cabinet d'avocats à Abidjan, intervenant notamment en droit des affaires, droit civil, droit pénal et droit de la famille."
+  },
+  "avocats": [
+    {
+      "nom": "Maître Armand Lambert Affoum",
+      "titre": "Avocat au Barreau de Côte d'Ivoire",
+      "photo": "medias/me-affoum.jpg",
+      "photo_alt": "Portrait de Maître Armand Lambert Affoum",
+      "biographie": "avocats/armand-lambert-affoum.md"
+    }
+  ],
+  "coordonnees": {
+    "adresse": "Marcory Zone 4C, boulevard de Marseille, immeuble Latitude 4, 4ᵉ étage, appartement n° 20",
+    "ville": "Abidjan",
+    "pays": "Côte d'Ivoire",
+    "telephone": "+225 07 07 08 96 32",
+    "telephone_2": "+225 27 21 24 67 06",
+    "fax": "+225 27 21 24 71 03",
+    "whatsapp": "",
+    "email": "cabaffoumar@yahoo.fr",
+    "horaires": "",
+    "lien_carte": ""
+  },
+  "reseaux": {
+    "linkedin": "",
+    "facebook": "",
+    "x": "",
+    "youtube": ""
+  },
+  "avertissement_publications": "",
+  "_sources": "Coordonnées et domaines : annuaire de l'Ordre des avocats de Côte d'Ivoire, goafricaonline.com, annuaireci.com. Biographie : quatrième de couverture de « L'essentiel sur la Théologie Pratique » (Éditions universitaires européennes). Transmis le 7 décembre 2026."
+}
